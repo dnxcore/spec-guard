@@ -1,4 +1,4 @@
-<!-- DEMO_VIDEO -->
+https://github.com/user-attachments/assets/2b623897-169a-4cb9-a103-b2bc1c0061cb
 
 # Spec-Guard
 
@@ -64,6 +64,8 @@ non-zero decimals offset or a dead-share deposit defends against it. Use those f
 the vault that shipped without them.
 
 ## Run it
+
+**Live page:** <https://dnxcore.github.io/spec-guard/> runs the attacks with nothing to install.
 
 ```bash
 git clone https://github.com/dnxcore/spec-guard
