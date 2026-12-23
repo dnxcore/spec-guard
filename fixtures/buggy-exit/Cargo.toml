@@ -1,0 +1,15 @@
+[package]
+name = "buggy-exit"
+description = "TEST FIXTURE: a deliberately vulnerable vault feature"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lib]
+doctest = false
+
+[dependencies]
+soroban-sdk = { workspace = true }
+stellar-tokens = { workspace = true }

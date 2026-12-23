@@ -1,0 +1,170 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f7f7f5, #101214);
+  --card: light-dark(#ffffff, #181b1f);
+  --text: light-dark(#1b1d1f, #e8eaed);
+  --muted: light-dark(#5c6269, #9aa2ab);
+  --line: light-dark(#dfe1e4, #2c3137);
+  --good: light-dark(#0b7a43, #4fd08a);
+  --bad: light-dark(#b3261e, #ff8a80);
+  --accent: light-dark(#1d4ed8, #8ab4ff);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 72rem;
+  padding: 2rem 1.25rem 3rem;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+h1 {
+  margin: 0 0 0.25rem;
+}
+
+h2 {
+  font-size: 1.15rem;
+  margin: 0;
+}
+
+h3 {
+  font-size: 1rem;
+  margin: 0;
+}
+
+a {
+  color: var(--accent);
+}
+
+.note,
+.detail,
+.source,
+.vault,
+footer {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+section {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+button {
+  font: inherit;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--card);
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.status:empty {
+  display: none;
+}
+
+.status.error {
+  color: var(--bad);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (max-width: 44rem) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.side {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.9rem;
+}
+
+.detail {
+  margin: 0 0 0.5rem;
+}
+
+.verdict {
+  font-weight: 700;
+  margin: 0.5rem 0;
+}
+
+.verdict.good {
+  color: var(--good);
+}
+
+.verdict.bad {
+  color: var(--bad);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+th,
+td {
+  border-top: 1px solid var(--line);
+  padding: 0.35rem 0;
+  text-align: left;
+  font-weight: 400;
+}
+
+td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  padding-left: 0.75rem;
+}
+
+td.up {
+  font-weight: 700;
+}
+
+td.down {
+  color: var(--bad);
+  font-weight: 700;
+}
+
+summary {
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+
+ol {
+  font-size: 0.8125rem;
+  padding-left: 1.25rem;
+}
+
+li.rejected strong {
+  color: var(--good);
+}

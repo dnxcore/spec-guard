@@ -1,0 +1,400 @@
+{
+  "date": "2026-12-23T14:23:11.418Z",
+  "network": "testnet",
+  "asset": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "wasm": {
+    "naive": "671d43a370ad7494a62238f834684f68dd437c9998ce2b88c74c6bfe94b01277",
+    "guarded": "5afc8e176a7f3548d70a9e0b8b2cf4c0fcd6fd5b089ced52627207761814b449"
+  },
+  "liveUntilLedger": 8476026,
+  "liveUntil": "2027-04-22",
+  "scenarios": {
+    "unauthorized-redeem": {
+      "naive": {
+        "vault": "CAMCZTUTEC5QLJE2GXWLXRKGMF7OZDMJRMBEWRUZK54J36ZMNIMK3ASP",
+        "rejected": null,
+        "values": {
+          "vaultBefore": "20000000000",
+          "vaultAfter": "10000000000",
+          "mallory": "10000000000",
+          "alice": "-10000000000"
+        }
+      },
+      "guarded": {
+        "vault": "CDNQHFOP5QNTY73BXHJUNDS5PCHUUDEB7QBE6L452JHQRGZHQXXDAIM2",
+        "rejected": "SharesTakenWithoutConsent",
+        "values": {
+          "vaultBefore": "20000000000",
+          "vaultAfter": "20000000000",
+          "mallory": "0",
+          "alice": "0"
+        }
+      }
+    },
+    "units-bug": {
+      "naive": {
+        "vault": "CCA7JGGDCSM4JZAATUGZRG2J6WNUPVVDOQMF6AB32AVT63WCMZVLHI2E",
+        "rejected": null,
+        "values": {
+          "vaultBefore": "20020000000",
+          "vaultAfter": "220000000",
+          "mallory": "19780000000",
+          "alice": "-9890000000"
+        }
+      },
+      "guarded": {
+        "vault": "CAZRUEZG2PNK36U5I37LE7A55NSQKEFCKZTRAOVTVFANMX7AIW5T3F22",
+        "rejected": "SharePriceDecreased",
+        "values": {
+          "vaultBefore": "20020000000",
+          "vaultAfter": "20020000000",
+          "mallory": "0",
+          "alice": "0"
+        }
+      }
+    },
+    "rounding": {
+      "naive": {
+        "vault": "CDCT5EDHN22WQ7W75AOFIAPPM3RMNRVHY77RIWUWGA53UJFUYQWS2JRM",
+        "rejected": null,
+        "values": {
+          "vaultBefore": "10999999999",
+          "vaultAfter": "16969999999",
+          "trudy": "1121428572",
+          "erin": "-777857143"
+        }
+      },
+      "guarded": {
+        "vault": "CBCF3FRZETQKPTXMQ6DTZPOG6LAVLRW5ZLD5JSFZE4BXLODQ37Z7NEBT",
+        "rejected": "ExchangeLossTooHigh",
+        "values": {
+          "vaultBefore": "10999999999",
+          "vaultAfter": "10999999999",
+          "trudy": "-999999999",
+          "erin": "0"
+        }
+      }
+    }
+  },
+  "transactions": [
+    {
+      "scenario": "setup",
+      "side": "naive",
+      "label": "upload naive_vault.wasm",
+      "hash": "21bef08aba269ea49919e95732c8801bde5eac6f0e82e8e06dc805767080b19f",
+      "status": "SUCCESS",
+      "instructions": 30584675
+    },
+    {
+      "scenario": "setup",
+      "side": "guarded",
+      "label": "upload guarded_vault.wasm",
+      "hash": "ee867c2aaf1d6104b494fbd97401153d61353c1340ca4fb0735facf3fd541f68",
+      "status": "SUCCESS",
+      "instructions": 38180930
+    },
+    {
+      "scenario": "unauthorized-redeem",
+      "side": "naive",
+      "label": "deploy a fresh naive vault (offset 3)",
+      "hash": "9b64955550aff3c8a33638a66f3c03a0c79ab4eafa7a7d77a5d498e921eb0667",
+      "status": "SUCCESS",
+      "instructions": 1455820
+    },
+    {
+      "scenario": "unauthorized-redeem",
+      "side": "guarded",
+      "label": "deploy a fresh guarded vault (offset 3)",
+      "hash": "f7de4d0bc42d4cf36f552ab43066577cd6c1ad83e8ec1d8b0c8f2b5ebf45651d",
+      "status": "SUCCESS",
+      "instructions": 1486513
+    },
+    {
+      "scenario": "unauthorized-redeem",
+      "side": "naive",
+      "label": "alice deposits 1000",
+      "hash": "99c568450c98016a529323c11c71fce54ddad777ebc7b0578bdbed1926417c2f",
+      "status": "SUCCESS",
+      "instructions": 1220235
+    },
+    {
+      "scenario": "unauthorized-redeem",
+      "side": "guarded",
+      "label": "alice deposits 1000",
+      "hash": "7b349f5f098b837798849f308ee90235e907d48c45d73afd397ca3b4072061c7",
+      "status": "SUCCESS",
+      "instructions": 1730355
+    },
+    {
+      "scenario": "unauthorized-redeem",
+      "side": "naive",
+      "label": "bob deposits 1000",
+      "hash": "ffddb2fd77c536f8445a28dbd98c90682c9c9bdcaef767816cf6ac004e868990",
+      "status": "SUCCESS",
+      "instructions": 1328884
+    },
+    {
+      "scenario": "unauthorized-redeem",
+      "side": "guarded",
+      "label": "bob deposits 1000",
+      "hash": "909ce3b3cbae26f66e5c14cfb30719692866ce8a49d9f578f7347ef4eca6f844",
+      "status": "SUCCESS",
+      "instructions": 1880939
+    },
+    {
+      "scenario": "unauthorized-redeem",
+      "side": "naive",
+      "label": "mallory calls express_redeem on alice's shares",
+      "hash": "3c6691f94b98093c64bbc9b6f4e2cfb37046b8425d863ad15c0a91bd75601725",
+      "status": "SUCCESS",
+      "instructions": 1242726
+    },
+    {
+      "scenario": "unauthorized-redeem",
+      "side": "guarded",
+      "label": "mallory calls express_redeem on alice's shares",
+      "hash": "c5cc7646901091f190edd99d7407d2c40192665acb1922ddc1719efa7b88f887",
+      "status": "FAILED",
+      "error": "#903 SharesTakenWithoutConsent"
+    },
+    {
+      "scenario": "unauthorized-redeem",
+      "side": "guarded",
+      "label": "alice redeems what is left",
+      "hash": "9a8b7377d9430284d7141450fed5f1d69b89ab1bf0f86e61f564219694d06e6b",
+      "status": "SUCCESS",
+      "instructions": 1984740
+    },
+    {
+      "scenario": "units-bug",
+      "side": "naive",
+      "label": "deploy a fresh naive vault (offset 3)",
+      "hash": "e1ea9d4d25a94a89dd77060bbcc82e4fef43eac89677d1e2e14c03f428938a62",
+      "status": "SUCCESS",
+      "instructions": 1455820
+    },
+    {
+      "scenario": "units-bug",
+      "side": "guarded",
+      "label": "deploy a fresh guarded vault (offset 3)",
+      "hash": "b353040239ae38d43f83a5f3ad0fbd3dc34ae66cb7ec2e871231c1b074695b28",
+      "status": "SUCCESS",
+      "instructions": 1487033
+    },
+    {
+      "scenario": "units-bug",
+      "side": "guarded",
+      "label": "alice deposits 1000",
+      "hash": "332d9ab6a705a4cfae3ba535ae484c5892940e70d95c8e24c12240ec7329a5ce",
+      "status": "SUCCESS",
+      "instructions": 1731130
+    },
+    {
+      "scenario": "units-bug",
+      "side": "naive",
+      "label": "alice deposits 1000",
+      "hash": "dea3d957510063bda5948535b71e3cb4463e176849fee1288cdecfc5f4423dcd",
+      "status": "SUCCESS",
+      "instructions": 1220235
+    },
+    {
+      "scenario": "units-bug",
+      "side": "guarded",
+      "label": "bob deposits 1000",
+      "hash": "bac0456ed881e06035fcb488a1798be87c25628fda210ea8079e4fa2f7dbe697",
+      "status": "SUCCESS",
+      "instructions": 1883587
+    },
+    {
+      "scenario": "units-bug",
+      "side": "naive",
+      "label": "bob deposits 1000",
+      "hash": "952230afb0f3b9e6c4a40ea84ceb50f9d36bca6ac3918e7202770b876c91350e",
+      "status": "SUCCESS",
+      "instructions": 1328884
+    },
+    {
+      "scenario": "units-bug",
+      "side": "guarded",
+      "label": "mallory deposits 2",
+      "hash": "e08e032ede0e3e5398c03848ec99cb323eda1936ec95c351240bfa8e99a619cb",
+      "status": "SUCCESS",
+      "instructions": 1883587
+    },
+    {
+      "scenario": "units-bug",
+      "side": "naive",
+      "label": "mallory deposits 2",
+      "hash": "d3f42f80e77de674f87dead5a68da1f03ee5ea51400c485af28f48fce9717d86",
+      "status": "SUCCESS",
+      "instructions": 1327795
+    },
+    {
+      "scenario": "units-bug",
+      "side": "naive",
+      "label": "mallory calls emergency_exit",
+      "hash": "71e6c1c5633ac0121dd06cf10b0e67e49197019e86899be8bdf94320147fe5cc",
+      "status": "SUCCESS",
+      "instructions": 1117085
+    },
+    {
+      "scenario": "units-bug",
+      "side": "guarded",
+      "label": "mallory calls emergency_exit",
+      "hash": "9121642bf78d974d9230a795d55848663c4b91e328c88219a42e369ee7a5c79c",
+      "status": "FAILED",
+      "error": "#901 SharePriceDecreased"
+    },
+    {
+      "scenario": "units-bug",
+      "side": "naive",
+      "label": "alice redeems what is left",
+      "hash": "9ff483330ce43ad445fd17c51ac19784cf287eea84d84739067f139afccd3c3e",
+      "status": "SUCCESS",
+      "instructions": 1407023
+    },
+    {
+      "scenario": "units-bug",
+      "side": "guarded",
+      "label": "mallory redeems what is left",
+      "hash": "c886bc1e474f81cfeb57570d2060347c4ee6e025e67049941d383834a025a9a5",
+      "status": "SUCCESS",
+      "instructions": 1985871
+    },
+    {
+      "scenario": "units-bug",
+      "side": "guarded",
+      "label": "alice redeems what is left",
+      "hash": "947ff2469bf33119d0a6badd18239d125855df10655a27151ff7280e8a2b426c",
+      "status": "SUCCESS",
+      "instructions": 1989000
+    },
+    {
+      "scenario": "rounding",
+      "side": "naive",
+      "label": "deploy a fresh naive vault (offset 0)",
+      "hash": "aa8009cecb14c8da72bca324b7d3601cb2d2254f36737a4d6e2c8f6529ba27e9",
+      "status": "SUCCESS",
+      "instructions": 1455820
+    },
+    {
+      "scenario": "rounding",
+      "side": "guarded",
+      "label": "deploy a fresh guarded vault (offset 0)",
+      "hash": "f4c0a4a7dabc56d378b5812fc8ad1dc548742d4a43a44004323caeb589f28651",
+      "status": "SUCCESS",
+      "instructions": 1487033
+    },
+    {
+      "scenario": "rounding",
+      "side": "naive",
+      "label": "trudy takes 10 shares",
+      "hash": "bf63e24736a4bd69d031b84f70f2f41e6122635abbf7d65aa13d16c2b14def65",
+      "status": "SUCCESS",
+      "instructions": 1205547
+    },
+    {
+      "scenario": "rounding",
+      "side": "guarded",
+      "label": "trudy takes 10 shares",
+      "hash": "b14085206e431ee5ebf5562e2ca8b8a2eba289e27a4ec74ef1f79a81a0bb0896",
+      "status": "SUCCESS",
+      "instructions": 1702991
+    },
+    {
+      "scenario": "rounding",
+      "side": "naive",
+      "label": "trudy sends assets straight to the vault",
+      "hash": "7df8e6066eb94aece9d0ed9cfca3dd0db7046f087f938bf497a9737f5dbe2bad",
+      "status": "SUCCESS",
+      "instructions": 264269
+    },
+    {
+      "scenario": "rounding",
+      "side": "guarded",
+      "label": "trudy sends assets straight to the vault",
+      "hash": "5e472b25134ee016cfdd2f66010b0d697d648ee35ea23d7fa3b466f795eefc25",
+      "status": "SUCCESS",
+      "instructions": 264269
+    },
+    {
+      "scenario": "rounding",
+      "side": "naive",
+      "label": "carol deposits 199",
+      "hash": "2a30a5d587cdb614966250256a76d442886db3a79fe8bbd882b9648c1ec38354",
+      "status": "SUCCESS",
+      "instructions": 1311113
+    },
+    {
+      "scenario": "rounding",
+      "side": "guarded",
+      "label": "carol deposits 199",
+      "hash": "c47ee343d05ba5fe769c92a80da93ae87b927bcbd657673b71866d1efc522323",
+      "status": "FAILED",
+      "error": "#902 ExchangeLossTooHigh"
+    },
+    {
+      "scenario": "rounding",
+      "side": "naive",
+      "label": "dave deposits 199",
+      "hash": "ed13b143aa7d4e95832f23a6938e9c92b7d9809c52321e5e2618d04efe512ebe",
+      "status": "SUCCESS",
+      "instructions": 1310023
+    },
+    {
+      "scenario": "rounding",
+      "side": "guarded",
+      "label": "dave deposits 199",
+      "hash": "4220b2e6c1afcd534f12a0d75a3503054d74ec4c59087c00affb916c0248c34c",
+      "status": "FAILED",
+      "error": "#902 ExchangeLossTooHigh"
+    },
+    {
+      "scenario": "rounding",
+      "side": "guarded",
+      "label": "erin deposits 199",
+      "hash": "07cd2eb3aa6df78fb4cedf2f0f6efe6548b25ec443b03924ad20728b25c6920f",
+      "status": "FAILED",
+      "error": "#902 ExchangeLossTooHigh"
+    },
+    {
+      "scenario": "rounding",
+      "side": "naive",
+      "label": "erin deposits 199",
+      "hash": "64262bc3a3fc1ada5ec583869dec62f4398ecd926aae4d54d5ce161d170cc88d",
+      "status": "SUCCESS",
+      "instructions": 1310023
+    },
+    {
+      "scenario": "rounding",
+      "side": "naive",
+      "label": "trudy redeems what is left",
+      "hash": "030e07dc78aed991be60d87ffccc66099c06b167e98399fd47073fd5fcad86d0",
+      "status": "SUCCESS",
+      "instructions": 1394975
+    },
+    {
+      "scenario": "rounding",
+      "side": "guarded",
+      "label": "trudy redeems what is left",
+      "hash": "353a0b50ae1e3716f6bf6b207d06453cd521f37f0fe848cdbcaea6661c99ad47",
+      "status": "SUCCESS",
+      "instructions": 1954759
+    },
+    {
+      "scenario": "rounding",
+      "side": "naive",
+      "label": "erin redeems what is left",
+      "hash": "8991e261781bc1780eee8513e3cfdb0069a3a642fcdbba1351a5e7285b9b84f2",
+      "status": "SUCCESS",
+      "instructions": 1394975
+    },
+    {
+      "scenario": "setup",
+      "side": "both",
+      "label": "extend code and vault lifetimes",
+      "hash": "dc459f01f294f52d5d658d773c343a4343774607505ee9650bd0b8ffd4118ae5",
+      "status": "SUCCESS"
+    }
+  ]
+}

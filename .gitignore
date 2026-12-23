@@ -1,0 +1,9 @@
+/target/
+test_snapshots/
+node_modules/
+.env
+.env.*
+/.testnet-keys.json
+/videos/
+/web/dist/
+/.claude/

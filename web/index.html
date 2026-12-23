@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spec-Guard: attack a vault on Stellar testnet</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Spec-Guard</h1>
+      <p>
+        Two OpenZeppelin Stellar vaults with the same buggy code. One has Spec-Guard on. Run an attack
+        against both on <strong>testnet</strong> and compare what moved.
+      </p>
+      <p class="note">
+        Your browser makes throwaway keys, funds them from friendbot and deploys two fresh vaults for
+        each run, which takes a minute or two. Nothing needs a wallet. The vaults are deliberately
+        vulnerable test fixtures.
+      </p>
+    </header>
+    <main id="scenarios"></main>
+    <footer id="footer"></footer>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
